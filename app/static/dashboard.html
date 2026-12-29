@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Analytics | Alumnx AI Labs</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+<header class="top">
+  <img src="/static/icon.svg" alt="" width="36" height="36">
+  <h1>Agent analytics</h1>
+  <a href="/">Open chat</a>
+</header>
+<form id="login" hidden>
+  <h2>Sign in</h2>
+  <label for="password">Dashboard password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button>Sign in</button>
+  <p id="login-error" role="alert"></p>
+</form>
+<main id="board" hidden>
+  <div class="filters">
+    <label for="days">Period</label>
+    <select id="days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+    <span id="note" role="status"></span>
+  </div>
+  <section id="tiles" class="tiles"></section>
+  <div class="grid">
+    <section class="card"><h2>Question types</h2><div id="categories"></div></section>
+    <section class="card"><h2>Conversation sentiment by source</h2><div id="sentiment"></div></section>
+    <section class="card"><h2>Tokens per day</h2><div id="tokens"></div></section>
+    <section class="card"><h2>Estimated cost per day (USD)</h2><div id="cost"></div></section>
+    <section class="card"><h2>Usage by stage</h2><div id="stages"></div></section>
+    <section class="card"><h2>Questions the Knowledge Base could not answer</h2><div id="unanswered"></div></section>
+  </div>
+  <section class="card"><h2>Conversations</h2><div id="conversations" class="scroll"></div></section>
+</main>
+<dialog id="dialog"><div id="detail"></div><form method="dialog"><button>Close</button></form></dialog>
+<div id="tip" hidden></div>
+<script src="/static/dashboard.js" type="module"></script>
+</body>
+</html>

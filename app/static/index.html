@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Alumnx AI Labs Assistant</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="Your chats">
+    <header class="bar">
+      <h1>Chats</h1>
+      <button id="new-chat" class="bar-button">New chat</button>
+    </header>
+    <nav id="chat-list"></nav>
+    <footer>
+      <p id="resume-state"></p>
+      <button id="delete-data" class="link danger">Delete my data</button>
+      <a class="link" href="/dashboard">Dashboard</a>
+    </footer>
+  </aside>
+  <main id="chat">
+    <header class="bar">
+      <button id="back" class="icon" aria-label="Show chats">←</button>
+      <img src="/static/icon.svg" alt="" width="40" height="40">
+      <div class="who"><strong>Alumnx AI Labs Assistant</strong><span id="status" role="status">online</span></div>
+      <button id="usage" class="bar-button" hidden>Usage</button>
+    </header>
+    <section id="messages" aria-live="polite" aria-label="Messages"></section>
+    <form id="composer">
+      <input type="file" id="file" accept=".pdf,.docx" hidden>
+      <button type="button" id="attach" class="icon" aria-label="Upload resume (PDF or Word)" title="Upload resume (PDF or Word)">📎</button>
+      <textarea id="text" rows="1" maxlength="2000" placeholder="Type a message" aria-label="Type a message"></textarea>
+      <button id="send" aria-label="Send">➤</button>
+    </form>
+  </main>
+</div>
+<dialog id="dialog"><div id="dialog-body"></div><form method="dialog"><button class="primary">Close</button></form></dialog>
+<script src="/static/chat.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1050" width="1240" height="1050" font-family="Arial, Liberation Sans, sans-serif" fill="#17202b"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34404e"/></marker></defs><rect width="1240" height="1050" fill="#fff"/><text x="40" y="52" font-size="30" font-weight="700">Alumnx AI Labs Assistant: agent architecture and process flow</text>
+<text x="40" y="82" font-size="17" fill="#34404e">One agent, three allowed tools. Every model call is logged with its stage, tokens and cost.</text>
+<rect x="40" y="120" width="320" height="125" rx="10" fill="#e4f5ea" stroke="#5b6b7f" stroke-width="2"/>
+<text x="56" y="149" font-size="19" font-weight="700">1. WhatsApp-style web chat</text>
+<text x="56" y="175" font-size="15.5" fill="#34404e">Text, PDF/DOCX resume upload</text>
+<text x="56" y="197" font-size="15.5" fill="#34404e">Past conversations in a side list</text>
+<text x="56" y="219" font-size="15.5" fill="#34404e">Happy / Neutral / Not happy per reply</text>
+<rect x="460" y="120" width="320" height="125" rx="10" fill="#e6effb" stroke="#5b6b7f" stroke-width="2"/>
+<text x="476" y="149" font-size="19" font-weight="700">2. API server</text>
+<text x="476" y="175" font-size="15.5" fill="#34404e">Identifies the returning user</text>
+<text x="476" y="197" font-size="15.5" fill="#34404e">Checks file type and size, rate limits</text>
+<text x="476" y="219" font-size="15.5" fill="#34404e">Holds all keys (never sent to browser)</text>
+<rect x="880" y="120" width="320" height="125" rx="10" fill="#fff4d6" stroke="#5b6b7f" stroke-width="2"/>
+<text x="896" y="149" font-size="19" font-weight="700">3. Agent: understand and route</text>
+<text x="896" y="175" font-size="15.5" fill="#34404e">Loads recent messages and memory</text>
+<text x="896" y="197" font-size="15.5" fill="#34404e">Labels the question type</text>
+<text x="896" y="219" font-size="15.5" fill="#34404e">Picks a tool, or asks a follow-up</text>
+<path d="M360 182H452" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<path d="M780 182H872" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<rect x="40" y="340" width="350" height="147" rx="10" fill="#e4f5ea" stroke="#5b6b7f" stroke-width="2"/>
+<text x="56" y="369" font-size="19" font-weight="700">Tool A: search_knowledge_base</text>
+<text x="56" y="395" font-size="15.5" fill="#34404e">Knowledge Base split by section</text>
+<text x="56" y="417" font-size="15.5" fill="#34404e">Keyword + meaning search</text>
+<text x="56" y="439" font-size="15.5" fill="#34404e">Returns the best sections, or</text>
+<text x="56" y="461" font-size="15.5" fill="#34404e">&quot;nothing relevant found&quot;</text>
+<rect x="445" y="340" width="350" height="147" rx="10" fill="#e4f5ea" stroke="#5b6b7f" stroke-width="2"/>
+<text x="461" y="369" font-size="19" font-weight="700">Tool B: analyze_resume</text>
+<text x="461" y="395" font-size="15.5" fill="#34404e">Extracts text from PDF/DOCX</text>
+<text x="461" y="417" font-size="15.5" fill="#34404e">Removes phone, email, address</text>
+<text x="461" y="439" font-size="15.5" fill="#34404e">Structured profile: skills, years,</text>
+<text x="461" y="461" font-size="15.5" fill="#34404e">education, target roles, location</text>
+<rect x="850" y="340" width="350" height="147" rx="10" fill="#e4f5ea" stroke="#5b6b7f" stroke-width="2"/>
+<text x="866" y="369" font-size="19" font-weight="700">Tool C: search_jobs (MCP client)</text>
+<text x="866" y="395" font-size="15.5" fill="#34404e">search_jobs_by_keyword</text>
+<text x="866" y="417" font-size="15.5" fill="#34404e">search_jobs_by_resume</text>
+<text x="866" y="439" font-size="15.5" fill="#34404e">Allow-list in code:</text>
+<text x="866" y="461" font-size="15.5" fill="#34404e">post_job can never be called</text>
+<path d="M1040 245V292H215V332" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="228" y="284" font-size="14.5" font-style="italic" fill="#34404e">programs, founders, cohorts</text>
+<path d="M1040 292H620V332" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="632" y="284" font-size="14.5" font-style="italic" fill="#34404e">resume uploaded</text>
+<path d="M1040 245V332" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="1050" y="284" font-size="14.5" font-style="italic" fill="#34404e">job search</text>
+<path d="M795 413H842" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<rect x="850" y="555" width="350" height="147" rx="10" fill="#fff4d6" stroke="#5b6b7f" stroke-width="2"/>
+<text x="866" y="584" font-size="19" font-weight="700">Filter and rank jobs</text>
+<text x="866" y="610" font-size="15.5" fill="#34404e">Merge both searches, drop duplicates</text>
+<text x="866" y="632" font-size="15.5" fill="#34404e">Score: skills, experience, role, location</text>
+<text x="866" y="654" font-size="15.5" fill="#34404e">Drop poor fits</text>
+<text x="866" y="676" font-size="15.5" fill="#34404e">Give a reason and the skill gap per job</text>
+<path d="M1025 487V547" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<rect x="40" y="555" width="755" height="147" rx="10" fill="#fff4d6" stroke="#5b6b7f" stroke-width="2"/>
+<text x="56" y="584" font-size="19" font-weight="700">4. Write the reply</text>
+<text x="56" y="610" font-size="15.5" fill="#34404e">Knowledge answers use only the retrieved sections. If the answer is not there, the agent says so.</text>
+<text x="56" y="632" font-size="15.5" fill="#34404e">Job replies show title, company, location, fit reason and the exact link returned by the portal.</text>
+<text x="56" y="654" font-size="15.5" fill="#34404e">Links are copied by code, not written by the model, so they cannot be invented.</text>
+<text x="56" y="676" font-size="15.5" fill="#34404e">The reply goes back to the chat.</text>
+<path d="M215 487V547" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="227" y="522" font-size="14.5" font-style="italic" fill="#34404e">sections, or none</text>
+<path d="M850 628H803" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<path d="M40 628H18V182H32" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<rect x="40" y="790" width="560" height="147" rx="10" fill="#efe8fb" stroke="#5b6b7f" stroke-width="2"/>
+<text x="56" y="819" font-size="19" font-weight="700">5. Database (Postgres)</text>
+<text x="56" y="845" font-size="15.5" fill="#34404e">conversations, messages, memory summary, resume profile</text>
+<text x="56" y="867" font-size="15.5" fill="#34404e">llm_calls: stage, input tokens, output tokens, cost</text>
+<text x="56" y="889" font-size="15.5" fill="#34404e">feedback: rating + source (Human Provided / AI Evaluated)</text>
+<text x="56" y="911" font-size="15.5" fill="#34404e">Raw resume file is not kept; user can delete their data</text>
+<path d="M320 702V782" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="332" y="750" font-size="14.5" font-style="italic" fill="#34404e">message, tool result, usage</text>
+<rect x="690" y="790" width="220" height="147" rx="10" fill="#fff4d6" stroke="#5b6b7f" stroke-width="2"/>
+<text x="706" y="819" font-size="19" font-weight="700">6. Sentiment check</text>
+<text x="706" y="845" font-size="15.5" fill="#34404e">Runs after a chat goes</text>
+<text x="706" y="867" font-size="15.5" fill="#34404e">quiet with no rating</text>
+<text x="706" y="889" font-size="15.5" fill="#34404e">Saved as AI Evaluated</text>
+<path d="M690 840H608" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" stroke-dasharray='7 5'/>
+<path d="M600 890H682" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" stroke-dasharray='7 5'/>
+<rect x="980" y="790" width="220" height="147" rx="10" fill="#e6effb" stroke="#5b6b7f" stroke-width="2"/>
+<text x="996" y="819" font-size="19" font-weight="700">7. Dashboard</text>
+<text x="996" y="845" font-size="15.5" fill="#34404e">Question types</text>
+<text x="996" y="867" font-size="15.5" fill="#34404e">Sentiment by source</text>
+<text x="996" y="889" font-size="15.5" fill="#34404e">Tokens, cost, chats</text>
+<path d="M320 937V975H1090V945" fill="none" stroke="#34404e" stroke-width="2.2" marker-end="url(#a)" />
+<text x="600" y="968" font-size="14.5" font-style="italic" fill="#34404e">analytics queries (admin login)</text>
+<text x="40" y="1025" font-size="15.5" fill="#34404e">Colours: green = user interface and tools, yellow = agent reasoning and ranking, blue = server and dashboard, purple = storage. Dashed = background work.</text></svg>
